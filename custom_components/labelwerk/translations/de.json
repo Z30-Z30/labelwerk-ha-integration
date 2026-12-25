@@ -1,0 +1,288 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Labelwerk",
+        "description": "Verbindet Home Assistant mit einem Labelwerk-Server (ab 0.4.0). Labelwerk selbst muss schon laufen, als Home-Assistant-App oder als Container.",
+        "data": {
+          "url": "Adresse",
+          "api_token": "API-Token",
+          "verify_ssl": "Zertifikat prüfen"
+        },
+        "data_description": {
+          "url": "Die Adresse, unter der du den Labelwerk-Editor öffnest, zum Beispiel {example_url}.",
+          "api_token": "Nur wenn in Labelwerk ein API-Token gesetzt ist. Sonst leer lassen.",
+          "verify_ssl": "Ausschalten bei einer HTTPS-Adresse mit selbst signiertem Zertifikat."
+        }
+      },
+      "reconfigure": {
+        "title": "Labelwerk",
+        "description": "Adresse oder Token des Servers ändern.",
+        "data": {
+          "url": "Adresse",
+          "api_token": "API-Token",
+          "verify_ssl": "Zertifikat prüfen"
+        },
+        "data_description": {
+          "url": "Die Adresse, unter der du den Labelwerk-Editor öffnest, zum Beispiel {example_url}.",
+          "api_token": "Nur wenn in Labelwerk ein API-Token gesetzt ist. Sonst leer lassen.",
+          "verify_ssl": "Ausschalten bei einer HTTPS-Adresse mit selbst signiertem Zertifikat."
+        }
+      },
+      "reauth_confirm": {
+        "title": "API-Token nötig",
+        "description": "Der Labelwerk-Server unter {url} nimmt das bisherige API-Token nicht an.",
+        "data": {
+          "api_token": "API-Token"
+        },
+        "data_description": {
+          "api_token": "Nur wenn in Labelwerk ein API-Token gesetzt ist. Sonst leer lassen."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Der Server ist nicht erreichbar.",
+      "invalid_auth": "Das API-Token fehlt oder ist falsch.",
+      "invalid_url": "Das ist keine http- oder https-Adresse.",
+      "unsupported": "Unter dieser Adresse gibt es kein Labelwerk mit Etiketten-API. Nötig ist Version 0.4.0 oder neuer.",
+      "unknown": "Unerwarteter Fehler"
+    },
+    "abort": {
+      "already_configured": "Dieser Server ist schon eingerichtet.",
+      "reauth_successful": "Das neue Token funktioniert.",
+      "reconfigure_successful": "Der Server wurde geändert."
+    }
+  },
+  "entity": {
+    "image": {
+      "preview": {
+        "name": "Etikettenvorschau"
+      }
+    },
+    "sensor": {
+      "roll": {
+        "name": "Rolle"
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Labelwerk nimmt das API-Token nicht an"
+    },
+    "update_failed": {
+      "message": "Labelwerk ist nicht erreichbar: {error}"
+    },
+    "device_not_found": {
+      "message": "Das gewählte Gerät ist kein Drucker eines verbundenen Labelwerk-Servers"
+    },
+    "not_loaded": {
+      "message": "Kein Labelwerk-Server ist verbunden"
+    },
+    "device_needed": {
+      "message": "Es gibt mehrere Labelwerk-Server: Wähle einen Drucker"
+    },
+    "empty_label": {
+      "message": "Das Etikett ist leer: Nötig ist Überschrift, Text, QR-Code, Barcode oder Bild"
+    },
+    "refused": {
+      "message": "Labelwerk: {error}"
+    },
+    "request_failed": {
+      "message": "Die Anfrage an Labelwerk ist fehlgeschlagen: {error}"
+    },
+    "timeout": {
+      "message": "Labelwerk hat nicht rechtzeitig geantwortet. Sieh erst am Drucker nach: Das Etikett wurde vielleicht gedruckt"
+    }
+  },
+  "selector": {
+    "barcode_type": {
+      "options": {
+        "code128": "Code 128",
+        "ean13": "EAN-13",
+        "ean8": "EAN-8",
+        "upca": "UPC-A",
+        "code39": "Code 39",
+        "interleaved2of5": "Interleaved 2 of 5",
+        "itf14": "ITF-14"
+      }
+    },
+    "align": {
+      "options": {
+        "left": "Links",
+        "center": "Zentriert",
+        "right": "Rechts"
+      }
+    },
+    "direction": {
+      "options": {
+        "auto": "Automatisch",
+        "along": "Längs zum Band",
+        "across": "Quer zum Band"
+      }
+    }
+  },
+  "services": {
+    "print_label": {
+      "name": "Etikett drucken",
+      "description": "Druckt ein Etikett. Nötig ist mindestens Überschrift, Text, QR-Code, Barcode oder Bild.",
+      "sections": {
+        "layout": {
+          "name": "Layout und Details"
+        }
+      },
+      "fields": {
+        "device_id": {
+          "name": "Drucker",
+          "description": "Der Drucker, der verwendet wird. Ohne Angabe nimmt Labelwerk den ersten, den es findet. Nur bei mehreren Druckern oder Servern nötig."
+        },
+        "title": {
+          "name": "Überschrift",
+          "description": "Wird fett gedruckt. Text wird nicht automatisch umbrochen: Ein Zeilenumbruch beginnt eine neue Zeile."
+        },
+        "text": {
+          "name": "Text",
+          "description": "Text unter der Überschrift oder der einzige Text."
+        },
+        "qr": {
+          "name": "QR-Code",
+          "description": "Inhalt eines QR-Codes: ein Link, ein WLAN-Zugang oder beliebiger Text."
+        },
+        "barcode": {
+          "name": "Barcode",
+          "description": "Inhalt eines Barcodes, der unter allem anderen gedruckt wird."
+        },
+        "copies": {
+          "name": "Anzahl",
+          "description": "Wie viele Etiketten gedruckt werden."
+        },
+        "barcode_type": {
+          "name": "Barcode-Typ",
+          "description": "Art des Barcodes. Standard: Code 128."
+        },
+        "image": {
+          "name": "Bild",
+          "description": "Ein Bild als Base64 oder data:-URI. Es ersetzt den QR-Code."
+        },
+        "dither": {
+          "name": "Graustufen",
+          "description": "Druckt das Bild mit einem Punktraster, für Fotos."
+        },
+        "bold": {
+          "name": "Text fett",
+          "description": "Druckt auch den Text fett. Die Überschrift ist es immer."
+        },
+        "align": {
+          "name": "Ausrichtung",
+          "description": "Ausrichtung des Textes. Standard: zentriert, neben QR-Code oder Bild linksbündig."
+        },
+        "direction": {
+          "name": "Laufrichtung",
+          "description": "Ob der Text längs oder quer zum Band läuft."
+        },
+        "length_mm": {
+          "name": "Länge",
+          "description": "Länge des Etiketts, nur bei Endlosrollen. Standard: so lang, wie der Inhalt es braucht."
+        },
+        "font_size_mm": {
+          "name": "Schriftgröße",
+          "description": "Schriftgröße der Überschrift. Standard: so groß, wie es passt."
+        },
+        "code_size_mm": {
+          "name": "Codegröße",
+          "description": "Kantenlänge des QR-Codes oder Höhe des Bildes. Standard: so groß, wie es passt."
+        },
+        "margin_mm": {
+          "name": "Rand",
+          "description": "Freier Rand innerhalb des druckbaren Bereichs. Standard: 1,5 mm."
+        },
+        "roll": {
+          "name": "Rolle",
+          "description": "Die Rolle, für die das Etikett ist. Bei Netzwerkdruckern nötig; ein USB-Drucker wird gefragt, welche Rolle eingelegt ist."
+        },
+        "model": {
+          "name": "Druckermodell",
+          "description": "Nur bei Netzwerkdruckern nötig."
+        }
+      }
+    },
+    "preview_label": {
+      "name": "Etikett-Vorschau",
+      "description": "Zeichnet ein Etikett, ohne es zu drucken, und zeigt es in der Bild-Entität „Etikettenvorschau“.",
+      "sections": {
+        "layout": {
+          "name": "Layout und Details"
+        }
+      },
+      "fields": {
+        "device_id": {
+          "name": "Drucker",
+          "description": "Der Drucker, der verwendet wird. Ohne Angabe nimmt Labelwerk den ersten, den es findet. Nur bei mehreren Druckern oder Servern nötig."
+        },
+        "title": {
+          "name": "Überschrift",
+          "description": "Wird fett gedruckt. Text wird nicht automatisch umbrochen: Ein Zeilenumbruch beginnt eine neue Zeile."
+        },
+        "text": {
+          "name": "Text",
+          "description": "Text unter der Überschrift oder der einzige Text."
+        },
+        "qr": {
+          "name": "QR-Code",
+          "description": "Inhalt eines QR-Codes: ein Link, ein WLAN-Zugang oder beliebiger Text."
+        },
+        "barcode": {
+          "name": "Barcode",
+          "description": "Inhalt eines Barcodes, der unter allem anderen gedruckt wird."
+        },
+        "barcode_type": {
+          "name": "Barcode-Typ",
+          "description": "Art des Barcodes. Standard: Code 128."
+        },
+        "image": {
+          "name": "Bild",
+          "description": "Ein Bild als Base64 oder data:-URI. Es ersetzt den QR-Code."
+        },
+        "dither": {
+          "name": "Graustufen",
+          "description": "Druckt das Bild mit einem Punktraster, für Fotos."
+        },
+        "bold": {
+          "name": "Text fett",
+          "description": "Druckt auch den Text fett. Die Überschrift ist es immer."
+        },
+        "align": {
+          "name": "Ausrichtung",
+          "description": "Ausrichtung des Textes. Standard: zentriert, neben QR-Code oder Bild linksbündig."
+        },
+        "direction": {
+          "name": "Laufrichtung",
+          "description": "Ob der Text längs oder quer zum Band läuft."
+        },
+        "length_mm": {
+          "name": "Länge",
+          "description": "Länge des Etiketts, nur bei Endlosrollen. Standard: so lang, wie der Inhalt es braucht."
+        },
+        "font_size_mm": {
+          "name": "Schriftgröße",
+          "description": "Schriftgröße der Überschrift. Standard: so groß, wie es passt."
+        },
+        "code_size_mm": {
+          "name": "Codegröße",
+          "description": "Kantenlänge des QR-Codes oder Höhe des Bildes. Standard: so groß, wie es passt."
+        },
+        "margin_mm": {
+          "name": "Rand",
+          "description": "Freier Rand innerhalb des druckbaren Bereichs. Standard: 1,5 mm."
+        },
+        "roll": {
+          "name": "Rolle",
+          "description": "Die Rolle, für die das Etikett ist. Bei Netzwerkdruckern nötig; ein USB-Drucker wird gefragt, welche Rolle eingelegt ist."
+        },
+        "model": {
+          "name": "Druckermodell",
+          "description": "Nur bei Netzwerkdruckern nötig."
+        }
+      }
+    }
+  }
+}

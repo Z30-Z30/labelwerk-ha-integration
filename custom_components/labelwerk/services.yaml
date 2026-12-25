@@ -1,0 +1,214 @@
+print_label:
+  fields:
+    device_id:
+      selector:
+        device:
+          integration: labelwerk
+    title:
+      example: "Plum jam"
+      selector:
+        text:
+          multiline: true
+    text:
+      example: "December 2026"
+      selector:
+        text:
+          multiline: true
+    qr:
+      example: "https://www.home-assistant.io"
+      selector:
+        text:
+    barcode:
+      selector:
+        text:
+    copies:
+      default: 1
+      selector:
+        number:
+          min: 1
+          max: 50
+          step: 1
+          mode: box
+    layout:
+      collapsed: true
+      fields:
+        barcode_type:
+          selector:
+            select:
+              translation_key: barcode_type
+              options:
+                - code128
+                - ean13
+                - ean8
+                - upca
+                - code39
+                - interleaved2of5
+                - itf14
+        image:
+          selector:
+            text:
+        dither:
+          selector:
+            boolean:
+        bold:
+          selector:
+            boolean:
+        align:
+          selector:
+            select:
+              translation_key: align
+              options:
+                - left
+                - center
+                - right
+        direction:
+          selector:
+            select:
+              translation_key: direction
+              options:
+                - auto
+                - along
+                - across
+        length_mm:
+          selector:
+            number:
+              min: 10
+              max: 1000
+              step: 0.1
+              mode: box
+              unit_of_measurement: mm
+        font_size_mm:
+          selector:
+            number:
+              min: 1
+              max: 100
+              step: 0.1
+              mode: box
+              unit_of_measurement: mm
+        code_size_mm:
+          selector:
+            number:
+              min: 5
+              max: 104
+              step: 0.1
+              mode: box
+              unit_of_measurement: mm
+        margin_mm:
+          selector:
+            number:
+              min: 0
+              max: 20
+              step: 0.1
+              mode: box
+              unit_of_measurement: mm
+        roll:
+          example: "dk-22205"
+          selector:
+            text:
+        model:
+          example: "ql-820nwb"
+          selector:
+            text:
+preview_label:
+  fields:
+    device_id:
+      selector:
+        device:
+          integration: labelwerk
+    title:
+      example: "Plum jam"
+      selector:
+        text:
+          multiline: true
+    text:
+      example: "December 2026"
+      selector:
+        text:
+          multiline: true
+    qr:
+      example: "https://www.home-assistant.io"
+      selector:
+        text:
+    barcode:
+      selector:
+        text:
+    layout:
+      collapsed: true
+      fields:
+        barcode_type:
+          selector:
+            select:
+              translation_key: barcode_type
+              options:
+                - code128
+                - ean13
+                - ean8
+                - upca
+                - code39
+                - interleaved2of5
+                - itf14
+        image:
+          selector:
+            text:
+        dither:
+          selector:
+            boolean:
+        bold:
+          selector:
+            boolean:
+        align:
+          selector:
+            select:
+              translation_key: align
+              options:
+                - left
+                - center
+                - right
+        direction:
+          selector:
+            select:
+              translation_key: direction
+              options:
+                - auto
+                - along
+                - across
+        length_mm:
+          selector:
+            number:
+              min: 10
+              max: 1000
+              step: 0.1
+              mode: box
+              unit_of_measurement: mm
+        font_size_mm:
+          selector:
+            number:
+              min: 1
+              max: 100
+              step: 0.1
+              mode: box
+              unit_of_measurement: mm
+        code_size_mm:
+          selector:
+            number:
+              min: 5
+              max: 104
+              step: 0.1
+              mode: box
+              unit_of_measurement: mm
+        margin_mm:
+          selector:
+            number:
+              min: 0
+              max: 20
+              step: 0.1
+              mode: box
+              unit_of_measurement: mm
+        roll:
+          example: "dk-22205"
+          selector:
+            text:
+        model:
+          example: "ql-820nwb"
+          selector:
+            text:

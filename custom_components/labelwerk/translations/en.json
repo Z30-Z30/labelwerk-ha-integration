@@ -1,0 +1,288 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Labelwerk",
+        "description": "Connects Home Assistant to a Labelwerk server (0.4.0 or newer). Labelwerk itself has to be running already, as a Home Assistant app or as a container.",
+        "data": {
+          "url": "Address",
+          "api_token": "API token",
+          "verify_ssl": "Verify the certificate"
+        },
+        "data_description": {
+          "url": "The address you open the Labelwerk editor at, for example {example_url}.",
+          "api_token": "Only if an API token is set in Labelwerk. Otherwise leave it empty.",
+          "verify_ssl": "Switch this off for an HTTPS address with a self-signed certificate."
+        }
+      },
+      "reconfigure": {
+        "title": "Labelwerk",
+        "description": "Change the address or the token of the server.",
+        "data": {
+          "url": "Address",
+          "api_token": "API token",
+          "verify_ssl": "Verify the certificate"
+        },
+        "data_description": {
+          "url": "The address you open the Labelwerk editor at, for example {example_url}.",
+          "api_token": "Only if an API token is set in Labelwerk. Otherwise leave it empty.",
+          "verify_ssl": "Switch this off for an HTTPS address with a self-signed certificate."
+        }
+      },
+      "reauth_confirm": {
+        "title": "API token needed",
+        "description": "The Labelwerk server at {url} does not accept the current API token.",
+        "data": {
+          "api_token": "API token"
+        },
+        "data_description": {
+          "api_token": "Only if an API token is set in Labelwerk. Otherwise leave it empty."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The server cannot be reached.",
+      "invalid_auth": "The API token is missing or wrong.",
+      "invalid_url": "This is not an http or https address.",
+      "unsupported": "There is no Labelwerk with a label API at this address. It needs version 0.4.0 or newer.",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "This server is already set up.",
+      "reauth_successful": "The new token works.",
+      "reconfigure_successful": "The server was changed."
+    }
+  },
+  "entity": {
+    "image": {
+      "preview": {
+        "name": "Label preview"
+      }
+    },
+    "sensor": {
+      "roll": {
+        "name": "Roll"
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Labelwerk does not accept the API token"
+    },
+    "update_failed": {
+      "message": "Labelwerk cannot be reached: {error}"
+    },
+    "device_not_found": {
+      "message": "The chosen device is no printer of a connected Labelwerk server"
+    },
+    "not_loaded": {
+      "message": "No Labelwerk server is connected"
+    },
+    "device_needed": {
+      "message": "There are several Labelwerk servers: choose a printer"
+    },
+    "empty_label": {
+      "message": "The label is empty: it needs a heading, text, a QR code, a barcode or a picture"
+    },
+    "refused": {
+      "message": "Labelwerk: {error}"
+    },
+    "request_failed": {
+      "message": "The request to Labelwerk failed: {error}"
+    },
+    "timeout": {
+      "message": "Labelwerk did not answer in time. Look at the printer before you try again: the label may have been printed"
+    }
+  },
+  "selector": {
+    "barcode_type": {
+      "options": {
+        "code128": "Code 128",
+        "ean13": "EAN-13",
+        "ean8": "EAN-8",
+        "upca": "UPC-A",
+        "code39": "Code 39",
+        "interleaved2of5": "Interleaved 2 of 5",
+        "itf14": "ITF-14"
+      }
+    },
+    "align": {
+      "options": {
+        "left": "Left",
+        "center": "Centred",
+        "right": "Right"
+      }
+    },
+    "direction": {
+      "options": {
+        "auto": "Automatic",
+        "along": "Along the tape",
+        "across": "Across the tape"
+      }
+    }
+  },
+  "services": {
+    "print_label": {
+      "name": "Print label",
+      "description": "Prints a label. It needs at least a heading, text, a QR code, a barcode or a picture.",
+      "sections": {
+        "layout": {
+          "name": "Layout and details"
+        }
+      },
+      "fields": {
+        "device_id": {
+          "name": "Printer",
+          "description": "The printer to use. Without it, Labelwerk takes the first one it finds. Only needed with several printers or servers."
+        },
+        "title": {
+          "name": "Heading",
+          "description": "Printed bold. Text is not wrapped by itself: a line break starts a new line."
+        },
+        "text": {
+          "name": "Text",
+          "description": "Text under the heading, or the only text."
+        },
+        "qr": {
+          "name": "QR code",
+          "description": "Content of a QR code: a link, Wi-Fi access or any text."
+        },
+        "barcode": {
+          "name": "Barcode",
+          "description": "Content of a barcode, printed below everything else."
+        },
+        "copies": {
+          "name": "Copies",
+          "description": "How many labels to print."
+        },
+        "barcode_type": {
+          "name": "Barcode type",
+          "description": "Kind of barcode. Default: Code 128."
+        },
+        "image": {
+          "name": "Picture",
+          "description": "A picture as base64 or as a data: URI. It takes the place of the QR code."
+        },
+        "dither": {
+          "name": "Shades of grey",
+          "description": "Prints the picture with a dot pattern, for photos."
+        },
+        "bold": {
+          "name": "Bold text",
+          "description": "Prints the text bold as well. The heading always is."
+        },
+        "align": {
+          "name": "Alignment",
+          "description": "Alignment of the text. Default: centred, or left next to a QR code or picture."
+        },
+        "direction": {
+          "name": "Direction",
+          "description": "Whether the text runs along or across the tape."
+        },
+        "length_mm": {
+          "name": "Length",
+          "description": "Length of the label, on continuous rolls only. Default: as long as the content needs."
+        },
+        "font_size_mm": {
+          "name": "Font size",
+          "description": "Font size of the heading. Default: as large as fits."
+        },
+        "code_size_mm": {
+          "name": "Code size",
+          "description": "Edge length of the QR code, or height of the picture. Default: as large as fits."
+        },
+        "margin_mm": {
+          "name": "Margin",
+          "description": "Free border inside the printable area. Default: 1.5 mm."
+        },
+        "roll": {
+          "name": "Roll",
+          "description": "The roll the label is for. Needed for network printers; a USB printer is asked which roll it holds."
+        },
+        "model": {
+          "name": "Printer model",
+          "description": "Needed for network printers only."
+        }
+      }
+    },
+    "preview_label": {
+      "name": "Preview label",
+      "description": "Draws a label without printing it and shows it in the image entity \"Label preview\".",
+      "sections": {
+        "layout": {
+          "name": "Layout and details"
+        }
+      },
+      "fields": {
+        "device_id": {
+          "name": "Printer",
+          "description": "The printer to use. Without it, Labelwerk takes the first one it finds. Only needed with several printers or servers."
+        },
+        "title": {
+          "name": "Heading",
+          "description": "Printed bold. Text is not wrapped by itself: a line break starts a new line."
+        },
+        "text": {
+          "name": "Text",
+          "description": "Text under the heading, or the only text."
+        },
+        "qr": {
+          "name": "QR code",
+          "description": "Content of a QR code: a link, Wi-Fi access or any text."
+        },
+        "barcode": {
+          "name": "Barcode",
+          "description": "Content of a barcode, printed below everything else."
+        },
+        "barcode_type": {
+          "name": "Barcode type",
+          "description": "Kind of barcode. Default: Code 128."
+        },
+        "image": {
+          "name": "Picture",
+          "description": "A picture as base64 or as a data: URI. It takes the place of the QR code."
+        },
+        "dither": {
+          "name": "Shades of grey",
+          "description": "Prints the picture with a dot pattern, for photos."
+        },
+        "bold": {
+          "name": "Bold text",
+          "description": "Prints the text bold as well. The heading always is."
+        },
+        "align": {
+          "name": "Alignment",
+          "description": "Alignment of the text. Default: centred, or left next to a QR code or picture."
+        },
+        "direction": {
+          "name": "Direction",
+          "description": "Whether the text runs along or across the tape."
+        },
+        "length_mm": {
+          "name": "Length",
+          "description": "Length of the label, on continuous rolls only. Default: as long as the content needs."
+        },
+        "font_size_mm": {
+          "name": "Font size",
+          "description": "Font size of the heading. Default: as large as fits."
+        },
+        "code_size_mm": {
+          "name": "Code size",
+          "description": "Edge length of the QR code, or height of the picture. Default: as large as fits."
+        },
+        "margin_mm": {
+          "name": "Margin",
+          "description": "Free border inside the printable area. Default: 1.5 mm."
+        },
+        "roll": {
+          "name": "Roll",
+          "description": "The roll the label is for. Needed for network printers; a USB printer is asked which roll it holds."
+        },
+        "model": {
+          "name": "Printer model",
+          "description": "Needed for network printers only."
+        }
+      }
+    }
+  }
+}

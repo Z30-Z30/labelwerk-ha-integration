@@ -1,0 +1,12 @@
+{
+  "domain": "labelwerk",
+  "name": "Labelwerk",
+  "codeowners": ["@Z30-Z30"],
+  "config_flow": true,
+  "documentation": "https://github.com/Z30-Z30/labelwerk-ha-integration",
+  "integration_type": "hub",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/Z30-Z30/labelwerk-ha-integration/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

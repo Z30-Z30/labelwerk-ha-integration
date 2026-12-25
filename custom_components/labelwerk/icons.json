@@ -1,0 +1,10 @@
+{
+  "entity": {
+    "image": { "preview": { "default": "mdi:label-outline" } },
+    "sensor": { "roll": { "default": "mdi:paper-roll-outline" } }
+  },
+  "services": {
+    "preview_label": { "service": "mdi:eye-outline" },
+    "print_label": { "service": "mdi:printer" }
+  }
+}
